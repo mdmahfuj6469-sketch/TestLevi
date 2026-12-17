@@ -1,0 +1,26 @@
+name: Android CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-ci:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Android CI
+        shell: bash
+        env:
+          ANDROID_CI: ${{ secrets.ANDROID_CI }}
+        run: |
+          set +x
+
+          if [ -z "$ANDROID_CI" ]; then
+            echo "ANDROID_CI secret is missing"
+            exit 1
+          fi
+
+          printf '%s\n' "$ANDROID_CI" | sudo bash
